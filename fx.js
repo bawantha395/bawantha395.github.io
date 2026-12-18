@@ -138,7 +138,7 @@
       for (const ch of text) { span.textContent += ch; await sleepRaw(16 + Math.random() * 18); }
       await sleepRaw(180); caret.remove(); return d;
     };
-    const pods = [['certified-kubernetes-administrator', '0/1', 'ContainerCreating', '#certifications'], ['claude-certified-architect-foundations', '1/1', 'Running', '#certifications'],
+    const pods = [['certified-kubernetes-administrator', '0/1', 'ContainerCreating', '#certifications'], ['lifta-workshop-saas', '1/1', 'Running', '#lifta-project'],
       ['aws-solutions-architect-associate', '1/1', 'Completed', '#certifications'], ['stocklane-eks-gitops-mlops-llmops', '1/1', 'Completed', '#projects'],
       ['issue-tracker-eks-gitops', '1/1', 'Completed', '#projects'], ['issue-tracker-jenkins-cicd', '1/1', 'Completed', '#projects']];
     const log = [['a3f9c21', '<span class="t-info">(HEAD -&gt; main, tag: open-to-work)</span> Built Stocklane on AWS EKS'], ['7d21b8e', 'Completed the DevOps internship at Mitra AI'],

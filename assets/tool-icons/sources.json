@@ -334,5 +334,25 @@
   {
     "name": "vitejs",
     "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg"
+  },
+  {
+    "name": "dynamodb",
+    "source": "https://unpkg.com/aws-icons@3.3.0/icons/architecture-service/AmazonDynamoDB.svg"
+  },
+  {
+    "name": "apigateway",
+    "source": "https://unpkg.com/aws-icons@3.3.0/icons/architecture-service/AmazonAPIGateway.svg"
+  },
+  {
+    "name": "cloudtrail",
+    "source": "https://unpkg.com/aws-icons@3.3.0/icons/architecture-service/AWSCloudTrail.svg"
+  },
+  {
+    "name": "budgets",
+    "source": "https://unpkg.com/aws-icons@3.3.0/icons/architecture-service/AWSBudgets.svg"
+  },
+  {
+    "name": "capacitor",
+    "source": "https://unpkg.com/simple-icons@16.41.0/icons/capacitor.svg"
   }
 ]

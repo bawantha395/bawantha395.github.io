@@ -101,7 +101,7 @@
         P('kubectl get certificates -n learning'),
         '<span class="t-hd">' + pad('NAME', 52) + pad('READY', 8) + pad('STATUS', 10) + 'YEAR</span>',
         ...rows.map(r => `${pad(slug(r.name), 52)}<span class="t-ok">${pad('True', 8)}${pad('Issued', 10)}</span>${r.year}`),
-        ...[['certified-kubernetes-administrator', 'Preparing'], ['claude-certified-architect-foundations', 'Issuing']].map(r => `${pad(r[0], 52)}<span class="t-warn">${pad('False', 8)}${r[1]}</span>`)
+        ...[['certified-kubernetes-administrator', 'Preparing']].map(r => `${pad(r[0], 52)}<span class="t-warn">${pad('False', 8)}${r[1]}</span>`)
       ];
     }),
     articles: el => {
