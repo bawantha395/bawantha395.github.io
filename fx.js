@@ -193,15 +193,25 @@
   const rowsT = (head, rows) => ['<span class="t-hd">' + head + '</span>', ...rows];
   const DATA = {
     projects: [
-      '<span class="t-dim"># Six industry-level projects, from AWS EKS GitOps platforms to MLOps and LLMOps workflows.</span>',
+      '<span class="t-dim"># Seven industry-level projects, from a live serverless SaaS to AWS EKS GitOps platforms with MLOps and LLMOps.</span>',
       P('kubectl get deployments -n projects'),
       ...rowsT(pad('NAME', 20) + pad('READY', 7) + pad('YEAR', 6) + 'STACK', [
+        ['lifta', '2026', 'Lambda · API Gateway · DynamoDB · Cognito · CloudFront · Terraform'],
         ['stocklane', '2026', 'EKS · Terraform · Argo CD · SageMaker · Bedrock · Textract'],
         ['issue-tracker-eks', '2026', 'EKS · Terraform · GitHub Actions · Argo CD · Prometheus · Grafana · Helm'],
         ['issue-tracker-ec2', '2026', 'Jenkins · Docker · EC2 · Nginx · WAF · RDS'],
         ['institute-system', '2025', 'React · Jenkins · Nginx · Cloudflare · LLMs and RAG'],
         ['book-stall', '2025', 'Spring Boot · JWT · API Gateway · Docker Compose'],
         ['fingerprint-iot', '2024', 'React · MERN · Material UI']].map(r => `${pad(r[0], 20)}<span class="t-ok">${pad('1/1', 7)}</span>${pad(r[1], 6)}${r[2]}`)),
+      '',
+      P('kubectl describe deployment lifta'),
+      `${pad('Name:', 14)}lifta`,
+      `${pad('Status:', 14)}<span class="t-ok">Live</span> at Ganga Motors since December 2026`,
+      `${pad('URL:', 14)}workshop.bawantha-rathnayake.tech`,
+      `${pad('Runtime:', 14)}API Gateway, Python Lambda, DynamoDB, Cognito, CloudFront`,
+      `${pad('Tenancy:', 14)}many workshops on one platform, each with its own data and roles`,
+      `${pad('Cost:', 14)}designed for about 3 US dollars a month`,
+      `${pad('Tests:', 14)}538 API tests and 69 web tests on every change`,
       '',
       P('kubectl describe deployment stocklane'),
       `${pad('Name:', 14)}stocklane`,

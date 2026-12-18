@@ -132,23 +132,23 @@
   }
 
   /* ------------------------------------------------------------ skills: click a skill, see where it was used */
-  const NAMES = {stocklane: 'stocklane', eks: 'issue-tracker-eks', issue: 'issue-tracker-ec2', tcms: 'institute-system', book: 'book-stall', attendance: 'fingerprint-iot', mitra: 'mitra-ai-internship', pickme: 'pickme-internship'};
+  const NAMES = {lifta: 'lifta', stocklane: 'stocklane', eks: 'issue-tracker-eks', issue: 'issue-tracker-ec2', tcms: 'institute-system', book: 'book-stall', attendance: 'fingerprint-iot', mitra: 'mitra-ai-internship', pickme: 'pickme-internship'};
   const projects = $$('[id$="-project"]').map(a => ({key: a.id.replace('-project', '').replace('issue-tracker', 'issue').replace('book-fair', 'book'), tags: $$('.tags li span', a).map(x => x.textContent.trim().toLowerCase())}));
   const MITRA = ['vmware tanzu', 'kubernetes', 'linux', 'python', 'oracle weblogic', 'apache tomcat', 'wso2 api manager', 'iis', 'finacle'];
   const PICKME = ['java', 'testng', 'maven', 'selenium', 'appium', 'lambdatest', 'gauge', 'gitlab', 'jira'];
   const ALIAS = {aws: ['aws', 'eks', 'ec2', 's3', 'rds', 'ecr', 'cloudfront', 'vpc', 'cognito', 'sqs', 'sagemaker', 'bedrock', 'textract', 'lambda', 'alb'], kubernetes: ['kubernetes', 'aws eks', 'eks'], 'aws eks': ['aws eks', 'eks'], eks: ['aws eks', 'eks'],
     docker: ['docker'], 'amazon sagemaker': ['sagemaker'], 'amazon bedrock': ['bedrock'], 'amazon textract': ['textract'], 'iam policies': ['iam'], 'cognito mfa': ['cognito'], 'llms and rag': ['llms and rag', 'rag'], 'amazon cloudwatch': ['cloudwatch']};
   const NOTES = {
-    terraform: {stocklane: 'ten modules, a plan saved to S3 and applied exactly', eks: 'five modules, remote state in S3 with DynamoDB locking'},
+    terraform: {lifta: 'seven modules for the whole serverless stack', stocklane: 'ten modules, a plan saved to S3 and applied exactly', eks: 'five modules, remote state in S3 with DynamoDB locking'},
     helm: {eks: 'installs the monitoring stack, the AWS Load Balancer Controller and External Secrets'},
     'argo cd': {stocklane: 'syncs EKS from Git in ordered waves', eks: 'syncs and self-heals dev and prod'},
-    'github actions': {stocklane: 'test, plan, apply, release and frontend jobs plus nightly and weekly jobs', eks: 'plans and applies Terraform, builds four images and commits the new tags'},
+    'github actions': {lifta: 'tests, deploy, Android build, nightly forecast and weekly training', stocklane: 'test, plan, apply, release and frontend jobs plus nightly and weekly jobs', eks: 'plans and applies Terraform, builds four images and commits the new tags'},
     jenkins: {issue: 'parallel builds, Docker images, S3 upload and a rolling deploy to EC2', tcms: 'builds, tests and deploys every GitLab push to EC2'},
     prometheus: {stocklane: 'cluster dashboards and root-cause alerts', eks: 'service monitors and a two-minute service-down alert'},
     grafana: {stocklane: 'cluster monitoring dashboards', eks: 'workload and cluster dashboards'},
     kubernetes: {mitra: 'pod and service health on VMware Tanzu', eks: 'four services on EKS with autoscaling from 1 to 5 replicas'},
-    sagemaker: {stocklane: 'a weekly processing job trains the photo matcher'}, bedrock: {stocklane: 'suggests label fields through tool use'}, textract: {stocklane: 'reads label text first'},
-    python: {stocklane: 'forecast job, bootstrap scripts and tests', mitra: 'deployed Python applications on Linux servers'}, trivy: {stocklane: 'scans code and images for vulnerabilities and secrets'},
+    sagemaker: {lifta: 'weekly photo model training', stocklane: 'a weekly processing job trains the photo matcher'}, bedrock: {stocklane: 'suggests label fields through tool use'}, textract: {stocklane: 'reads label text first'},
+    python: {lifta: 'the API on Lambda', stocklane: 'forecast job, bootstrap scripts and tests', mitra: 'deployed Python applications on Linux servers'}, trivy: {stocklane: 'scans code and images for vulnerabilities and secrets'},
     kustomize: {stocklane: 'environment overlays for every service', eks: 'overlays for dev, staging and prod'}
   };
   const matches = skill => {
@@ -164,7 +164,7 @@
   const closePop = () => { pop.hidden = true; };
   const showSkill = name => {
     const list = matches(name), notes = NOTES[name.toLowerCase()] || {};
-    const rows = list.length ? list.map(k => `<div class="term-line"><span class="t-info">${pad(NAMES[k], 24)}</span><span class="t-ok">${pad(k === 'mitra' || k === 'pickme' ? 'Completed' : 'Completed', 11)}</span>${esc(notes[k] || 'used in this project')}</div>`).join('')
+    const rows = list.length ? list.map(k => `<div class="term-line"><span class="t-info">${pad(NAMES[k], 24)}</span><span class="t-ok">${pad(k === 'lifta' ? 'Running' : 'Completed', 11)}</span>${esc(notes[k] || 'used in this project')}</div>`).join('')
       : '<div class="term-line t-dim">No project tags yet. See Experience and Projects for the full picture.</div>';
     pop.innerHTML = bar('bawantha@cloud-devops — kubectl') + '<button class="skill-pop-x" type="button" aria-label="Close">×</button><div class="term-body">' +
       `<div class="term-line">${P('kubectl get pods -l uses=' + slug(name))}</div>` + (list.length ? `<div class="term-line t-hd">${pad('NAME', 24)}${pad('STATUS', 11)}WHAT I DID</div>` : '') + rows + '</div>';
